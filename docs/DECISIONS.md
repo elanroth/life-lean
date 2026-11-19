@@ -212,3 +212,22 @@ slow, visible refresh match the stroboscopic design: one frame per metapixel per
   2. Full-refresh time and rated refresh count, which set the sustainable frame rate.
   3. Cells shown at a size that still reads as cards from a few feet away.
 - A servo-grid companion piece (D-011, option B) stays a possible later addition, not planned work.
+
+---
+
+## D-014 · Reach bound from the four diagonal fronts alone
+**Date:** 2026-11-19 · **Status:** accepted
+
+Revision 1 planned to intersect the four diagonal fronts with the light cone and then
+convert to Chebyshev distance. That turned out unnecessary: adding two diagonal
+inequalities bounds a coordinate directly. For example, x+y ≤ 2K+h and x−y ≤ K+h give
+2x ≤ 3K+2h, so x ≤ K + ⌊K/2⌋ + h. `omega` does the whole conversion.
+
+- Statements use named definitions `halfUp T = ⌈T/2⌉` and `reachR k T = ⌊(k−1)/2⌋ + ⌈T/2⌉`
+  rather than `let` in the theorem type. A `let` there did not parse in the statement, and
+  `omega` could not see through it.
+- The four directions come from one proved direction by the diagonal reflections
+  diag(±1, ±1), which are among the matrices already shown to permute the neighbourhood (M4).
+
+**Consequence.** The orthogonal speed limit (c/2) is not needed for the puzzle. It stays
+in track C (C2) as theory only.

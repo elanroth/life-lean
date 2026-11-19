@@ -3,6 +3,8 @@
 *Living document. Revised whenever a milestone lands or a decision changes the route.
 Decisions are recorded in [DECISIONS.md](DECISIONS.md); this file says what to do next.*
 
+**Revision 5 · 2026-11-19.** M5b landed: four fronts, reach octagon, reach bound and the puzzle impossibility theorem (D-014). Track B is unblocked.
+
 **Revision 4 · 2026-11-18.** Art hardware chosen: e-paper (D-013).
 
 **Revision 3 · 2026-11-18.** Owner answered the three open questions (D-010 obstacles later, D-011 $100 art budget, D-012 private repo).
@@ -44,8 +46,8 @@ These hold for every milestone and are checked before every commit.
 
 | Track | Done | Next | Blocked on |
 |---|---|---|---|
-| A · Lean core | M0–M4, M5a | M5b four fronts and reach theorem | nothing |
-| B · Puzzle | browser prototype (artifact) | B1 fast solver, B2 Lean impossibility certificates | M5 |
+| A · Lean core | M0–M5 | M6 growth, M7 explicit orphan | nothing |
+| B · Puzzle | browser prototype; `puzzle_impossible` in Lean | B1 fast solver, B2 beyond the reach bound | nothing |
 | C · Rule space | rule-generic locality and symmetry | C1 which rules obey the front lemma | nothing |
 | D · Life checks a proof | toolchain identified | D1 LRAT certificate for the 64 front cases | nothing |
 | E · Art | design: stroboscopic sampling; hardware: e-paper (D-013) | E2 parts list, E1 renderer | D3 for real content |
@@ -68,20 +70,11 @@ These hold for every milestone and are checked before every commit.
 | M4 | **Dihedral symmetry** | `Life/Symmetry.lean` | `evolve_dihedral`: every Life-like rule commutes with the 8 symmetries of the square | matrices; `decide` checks they permute `offsets` |
 | M5a | **Front theorem, every t** | `Life/Front.lean` | `front_one_step`: Σ(F b) ≤ Σ(b)+1 ; `front_ceil`: Σ(Fᵗ b) ≤ Σ(b)+⌈t/2⌉ | D-009 |
 
-Build time for the whole library: about 8 s.
+| M5b | **Four fronts and the reach theorem** | `Life/Reach.lean` | `front_ceil_dir` (all four diagonals); `reach_octagon`; `reach_bound`: a cell alive at T is within ⌊(k−1)/2⌋+⌈T/2⌉ of the box in each coordinate; `puzzle_impossible` | D-014 |
+
+Build time for the whole library: about 9 s.
 
 ### Next
-
-**M5b · Four fronts and the puzzle reach theorem.** *(medium)*
-- Transport `front_ceil` along the reflections in `dihedral` to get all four diagonal fronts
-  (x+y, x−y, −x+y, −x−y). Needs: `DeadBeyond (m.pull b)` rewritten as a half-plane
-  condition on `b` for each of the 4 relevant matrices, by `omega`.
-- **Reach theorem.** For a seed inside the box `[0,k−1]²` and a dead background: if the target
-  `c` is alive at generation `T`, then `c` lies inside the octagon cut out by the four fronts
-  and the light cone. Derive the report's bound `d ≤ ⌈T/2⌉ + ⌊(k−1)/2⌋` as a corollary.
-*Acceptance:* `reach_bound` stated over `Board`, no hypotheses beyond the seed's location.
-*Risk:* the report's bound uses Chebyshev distance from the box, and the octagon has to be
-converted to that. Do the conversion as pure `omega` arithmetic in its own lemma.
 
 **M6 · Finite support and growth.** *(small)*
 Supports stay finite (no-B0); the bounding box grows by ≤1 per side per generation (corollary of
@@ -135,7 +128,7 @@ M1 ─ M2 ─ M3 ─┬─ M4 ─ M5 ─ (B2)
 | # | Milestone | Acceptance |
 |---|---|---|
 | B1 | Bit-parallel C solver: exhaustive *k* = 5 (2²⁵ seeds) up to T = 16, and the reach table for *k* ≤ 5 | table matches the k ≤ 4 values already in the report; runs in < 10 min |
-| B2 | Lean-certified impossibility: for a given (n, k, c, T), "no seed works" proved by `reach_bound` when it applies, else by SAT/LRAT on the light-cone-trimmed encoding | one nontrivial impossible instance (not ruled out by `reach_bound` alone) proved in Lean |
+| B2 | Lean-certified impossibility beyond the reach bound. `puzzle_impossible` already settles every target outside the bound. First target inside it: k = 4, T = 10, target 6 cells past the box edge. `reach_bound` allows it (r = 1 + 5 = 6), but the browser brute force found 0 seeds. Prove it by `decide` over the light-cone-trimmed seeds if kernel time allows, else SAT/LRAT (D-005). | that instance proved in Lean |
 | B3 | Level generator: choose (c, T) with few winning seeds; rate difficulty by solution count | 20 levels with 1–10 solutions each |
 | B4 | Obstacles (fixed live cells), which is where NP-hardness should appear; attempt a reduction sketch. Confirmed as the eventual game (D-010); B1–B3 take an obstacle set that is empty for now | written argument, marked inference until proved |
 
@@ -189,6 +182,10 @@ Plain-words meaning of every headline result. Status: **proved** = in the librar
 | `front_one_step` | In Life, one generation advances the diagonal front at most one anti-diagonal. | proved |
 | `front_ceil` | In Life, *t* generations advance it at most ⌈t/2⌉. The report's tier-2 theorem, one direction. | proved |
 | `evolve_dihedral` | Rotating or reflecting a board commutes with running it, for every Life-like rule. | proved, all rules |
+| `front_ceil_dir` | The ⌈t/2⌉ front bound holds in all four diagonal directions. | proved |
+| `reach_octagon` | A seed in a k×k box can only light cells inside an octagon that grows ⌈T/2⌉ per diagonal side. | proved |
+| `reach_bound` | A cell alive at generation T is within ⌊(k−1)/2⌋ + ⌈T/2⌉ of the box, in each coordinate. The report's tier-2 corollary. | proved |
+| `puzzle_impossible` | A puzzle target farther than that is unreachable from every seed. | proved |
 
 ## 7. What revision 1 changed
 
@@ -207,6 +204,11 @@ Plain-words meaning of every headline result. Status: **proved** = in the librar
   sees at most one live neighbour, so B3 cannot fire (D-009). The report's ⌈t/2⌉ front
   theorem is therefore proved outright in one direction; M5 shrinks to the transport along
   symmetries and the reach corollary.
+
+- **Revision 5.** The reach bound needed only the four diagonal fronts. Averaging two of
+  them bounds each coordinate, so no orthogonal (c/2) front theorem and no light-cone step
+  were required (D-014). The k = 4 brute force shows the bound is one cell loose there, so the
+  first nontrivial B2 instance sits exactly in that gap.
 
 ## 8. Open questions for the owner
 

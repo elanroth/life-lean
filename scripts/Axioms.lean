@@ -10,3 +10,7 @@ open Life
 #print axioms evolve_dihedral
 #print axioms front_one_step
 #print axioms front_ceil
+#print axioms front_ceil_dir
+#print axioms reach_octagon
+#print axioms reach_bound
+#print axioms puzzle_impossible
