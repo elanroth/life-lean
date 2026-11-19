@@ -3,6 +3,8 @@
 *Living document. Revised whenever a milestone lands or a decision changes the route.
 Decisions are recorded in [DECISIONS.md](DECISIONS.md); this file says what to do next.*
 
+**Revision 4 · 2026-11-18.** Art hardware chosen: e-paper (D-013).
+
 **Revision 3 · 2026-11-18.** Owner answered the three open questions (D-010 obstacles later, D-011 $100 art budget, D-012 private repo).
 
 **Revision 2 · 2026-11-18.** M4 landed, and the first part of M5 was settled by proof instead of by search (D-009).
@@ -46,7 +48,7 @@ These hold for every milestone and are checked before every commit.
 | B · Puzzle | browser prototype (artifact) | B1 fast solver, B2 Lean impossibility certificates | M5 |
 | C · Rule space | rule-generic locality and symmetry | C1 which rules obey the front lemma | nothing |
 | D · Life checks a proof | toolchain identified | D1 LRAT certificate for the 64 front cases | nothing |
-| E · Art | design: stroboscopic sampling | E1 renderer and timing model | D3 for real content |
+| E · Art | design: stroboscopic sampling; hardware: e-paper (D-013) | E2 parts list, E1 renderer | D3 for real content |
 
 ---
 
@@ -164,8 +166,8 @@ shrink the statement (one cell, one generation) rather than give up the loop.
 
 | # | Milestone | Acceptance |
 |---|---|---|
-| E1 | Renderer: from a Golly macrocell, render the stroboscopic frames (one per metapixel period) for a chosen window; timing model for a given flip-rate | a 60-second video of the window over D3's program |
-| E2 | Hardware within ~$100 (D-011): confirm prices; proposed e-paper panel + microcontroller drawing cells as cards, servo grid as a later option | parts list ≤ $100; owner signs off on the option |
+| E1 | Renderer: from a Golly macrocell, render the stroboscopic frames (one per metapixel period) for a chosen window as 1-bit images at the panel's resolution, cells drawn as cards; timing model from the panel's refresh time and rated refresh count | frames display correctly on the panel; a 60-second preview video |
+| E2 | E-paper hardware within ~$100 (D-013): choose panel size and controller by cost, refresh time and refresh-count rating, and card legibility | parts list ≤ $100 with current prices; owner approves before anything is bought |
 | E3 | Build | owner decision, out of scope for the library |
 
 ---
@@ -208,7 +210,6 @@ Plain-words meaning of every headline result. Status: **proved** = in the librar
 
 ## 8. Open questions for the owner
 
-1. Art hardware: e-paper panel (proposed) or a small mechanical servo grid? See D-011.
-2. When to make the repo public (D-012).
+1. When to make the repo public (D-012).
 
-Answered: obstacles come later (D-010); art budget about $100 (D-011); private repo now (D-012).
+Answered: obstacles come later (D-010); art budget about $100 (D-011); private repo now (D-012); e-paper hardware (D-013).

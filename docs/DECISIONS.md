@@ -167,6 +167,8 @@ The puzzle will eventually have fixed obstacles (fixed live cells, and possibly 
 ## D-011 · Art budget: about $100
 **Date:** 2026-11-18 · **Status:** budget accepted (owner); hardware choice proposed, pending owner
 
+**Resolved by D-013** (owner chose option A, e-paper).
+
 Commercial flip-dot panels cost far more than $100, so the design has to be either
 small and mechanical, or a bistable display with a flip-card look. Prices below are rough
 and are to be confirmed in E2.
@@ -190,3 +192,23 @@ Keep B as a later physical companion piece if the budget grows.
 The repo lives at `github.com/elanroth/life-lean`, private. Going public is a later,
 separate decision. When it comes, check the docs for anything not meant to be public and
 add a licence.
+
+---
+
+## D-013 · Art hardware: e-paper panel
+**Date:** 2026-11-18 · **Status:** accepted (owner) · **Resolves** D-011
+
+The art piece is a black/white e-paper panel driven by a small microcontroller, about
+$100 in total, drawing each Life cell as a card.
+
+**Why.** Of the options in D-011 it is the only one that fits the budget with room to spare
+while showing a meaningful window. Its bistability (the image stays with no power) and
+slow, visible refresh match the stroboscopic design: one frame per metapixel period.
+
+**Consequences for track E.**
+- E1 renders frames at the panel's resolution, not just as a video.
+- E2 picks the panel size and controller. Criteria, in order:
+  1. Total cost within about $100.
+  2. Full-refresh time and rated refresh count, which set the sustainable frame rate.
+  3. Cells shown at a size that still reads as cards from a few feet away.
+- A servo-grid companion piece (D-011, option B) stays a possible later addition, not planned work.
