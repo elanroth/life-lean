@@ -14,3 +14,7 @@ open Life
 #print axioms reach_octagon
 #print axioms reach_bound
 #print axioms puzzle_impossible
+#print axioms dead_of_local
+#print axioms xfront_two_steps
+#print axioms small_box_reach
+#print axioms gap_k4_T10

@@ -5,3 +5,4 @@ import Life.Patterns
 import Life.Front
 import Life.Symmetry
 import Life.Reach
+import Life.SmallBox

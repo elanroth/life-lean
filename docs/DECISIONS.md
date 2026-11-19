@@ -231,3 +231,31 @@ inequalities bounds a coordinate directly. For example, x+y ≤ 2K+h and x−y �
 
 **Consequence.** The orthogonal speed limit (c/2) is not needed for the puzzle. It stays
 in track C (C2) as theory only.
+
+---
+
+## D-015 · B2 by a theorem for all small boxes, not a single certified instance
+**Date:** 2026-11-19 · **Status:** accepted
+
+The plan for B2 was to certify one impossible instance (k = 4, T = 10, distance 6) by brute
+force over 2¹⁶ seeds or by a SAT certificate. Both are too heavy for kernel `decide`, and
+both would need an exception to D-005.
+
+Instead, the region {x ≤ X, x+y ≤ S, x−y ≤ D} has a flat right edge of length
+L = S + D − 2X + 1. That length is invariant as all three bounds advance together, and it
+equals k for a k×k box. With L ≤ 4, at most four consecutive cells of the edge column are
+inside the 2-step light cone of a cell two columns out. A 32-case `decide` shows such a
+column never lights that cell (`column_local_cases`). This gives an orthogonal front of
+speed c/2 for short edges, and with symmetry `small_box_reach`: reach ≤ ⌈T/2⌉ for
+k ≤ 4. The gap instance is a two-line corollary.
+
+**Why this is better.** It proves the whole k ≤ 4 row of the brute-force table at once,
+for every T rather than T ≤ 16. It also explains why k = 5 differs: the 5-cell column is
+exactly the case the local check excludes.
+
+**Also decided.** The local-to-global pattern of D-006 is now a single lemma,
+`dead_of_local W hW b p hreg`. New speed limits supply the window family `W` and its
+`decide` check. `front_two_steps` predates it and is left as is.
+
+**Open.** Attainment (that some seed actually reaches ⌈T/2⌉) is still only empirical. It
+would be a constructive witness per T, presumably a ship launched from the box.

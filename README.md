@@ -16,5 +16,6 @@ lake env lean scripts/Axioms.lean  # axiom audit of the headline theorems
 | `Life/Symmetry.lean` | the 8 symmetries of the square commute with every rule |
 | `Life/Front.lean` | diagonal front theorem Σ(Fᵗb) ≤ Σ(b)+⌈t/2⌉ |
 | `Life/Reach.lean` | four fronts, puzzle reach bound, impossibility theorem |
+| `Life/SmallBox.lean` | exact reach ⌈T/2⌉ for boxes up to 4×4 |
 
 Plan: [docs/EXEC_PLAN.md](docs/EXEC_PLAN.md) · Decisions: [docs/DECISIONS.md](docs/DECISIONS.md)
