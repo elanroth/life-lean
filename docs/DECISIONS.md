@@ -259,3 +259,33 @@ exactly the case the local check excludes.
 
 **Open.** Attainment (that some seed actually reaches ⌈T/2⌉) is still only empirical. It
 would be a constructive witness per T, presumably a ship launched from the box.
+
+---
+
+## D-016 · Reach solver design (B1)
+**Date:** 2026-11-19 · **Status:** accepted
+
+- **Rows as 64-bit words**, with a bit-sliced neighbour adder (a saturating "≥ 4" flag makes
+  counts 2 and 3 exact). Seeds are spread over all cores with `dispatch_apply`.
+- **Finite window, justified by Lean.** A 64×64 window with a dead outside is exact because
+  `reach_bound` rules out live cells beyond R. The program asserts at run time that the
+  margin stays dead, so a bug in either the solver or the theorem's statement would show up.
+- **Validation** by a built-in naive simulator (`--check`) over every per-cell count, and by
+  the k = 4 counts from the independent earlier brute force.
+- **Data kept in git:** text tables to T = 48 for all k ≤ 5, and per-cell JSON only to T = 24
+  (≈ 1 MB total). Larger outputs are regenerated, not committed.
+- First version used 32-bit rows (T ≤ 20 for k = 5). It was widened the same day when the
+  k = 4 data showed a regime change past T = 32.
+
+## D-017 · Revised picture of the puzzle's reach (from B1 data)
+**Date:** 2026-11-19 · **Status:** accepted · **Amends** D-015 "Open" note and the report's claim
+
+- `small_box_reach` (⌈t/2⌉ for k ≤ 4) is **not attained for all t**. For k = 4 the maximum drops
+  to ⌊t/2⌋ at odd t from 33 on (t ≤ 48 checked). The earlier statement "attained for every
+  T ≤ 16" is still true. So B2's "attainment" item becomes a statement for bounded t only, or
+  is dropped.
+- k = 2 never leaves its box. This is a cheap theorem (every 2×2 seed dies or becomes a block)
+  and is added to B2.
+- k = 5's reach ⌊t/2⌋ + 1 holds through t = 48, with seed 80287 sustaining it to t = 200. The
+  upper bound now to prove is ⌊t/2⌋ + 1 (B2'), and a lower bound for all t via that seed's
+  spaceship is a separate, harder goal (needs non-interaction of ship and debris).

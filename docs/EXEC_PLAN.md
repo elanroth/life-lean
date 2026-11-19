@@ -3,6 +3,8 @@
 *Living document. Revised whenever a milestone lands or a decision changes the route.
 Decisions are recorded in [DECISIONS.md](DECISIONS.md); this file says what to do next.*
 
+**Revision 7 · 2026-11-19.** B1 landed: exhaustive reach data for k ≤ 5, t ≤ 48 (D-016). The data changed the B2 targets (D-017).
+
 **Revision 6 · 2026-11-19.** B2's first instance landed as a corollary of a general theorem: exact reach ⌈T/2⌉ for every box up to 4×4 (D-015).
 
 **Revision 5 · 2026-11-19.** M5b landed: four fronts, reach octagon, reach bound and the puzzle impossibility theorem (D-014). Track B is unblocked.
@@ -49,7 +51,7 @@ These hold for every milestone and are checked before every commit.
 | Track | Done | Next | Blocked on |
 |---|---|---|---|
 | A · Lean core | M0–M5 | M6 growth, M7 explicit orphan | nothing |
-| B · Puzzle | browser prototype; `puzzle_impossible`; exact reach for k ≤ 4 (`small_box_reach`) | B1 fast solver (k = 5 exhaustive), B2' the k = 5 gap | nothing |
+| B · Puzzle | browser prototype; `puzzle_impossible`; `small_box_reach`; B1 data (`data/`) | B2' k = 5 upper bound ⌊t/2⌋+1; k = 2 stays in box | nothing |
 | C · Rule space | rule-generic locality and symmetry | C1 which rules obey the front lemma | nothing |
 | D · Life checks a proof | toolchain identified | D1 LRAT certificate for the 64 front cases | nothing |
 | E · Art | design: stroboscopic sampling; hardware: e-paper (D-013) | E2 parts list, E1 renderer | D3 for real content |
@@ -130,9 +132,10 @@ M1 ─ M2 ─ M3 ─┬─ M4 ─ M5 ─ (B2)
 
 | # | Milestone | Acceptance |
 |---|---|---|
-| B1 | Bit-parallel C solver: exhaustive *k* = 5 (2²⁵ seeds) up to T = 16, and the reach table for *k* ≤ 5 | table matches the k ≤ 4 values already in the report; runs in < 10 min |
+| B1 | **Done (D-016).** Bit-parallel C solver, `tools/reach/`; exhaustive k ≤ 5 to T = 48 in ~50 s; per-cell solution counts to T = 24. Findings in `data/README.md` | matched the report's k = 4 counts and a naive simulator |
 | B2 | **Done for k ≤ 4 (B2a, D-015).** Original text: Lean-certified impossibility beyond the reach bound. `puzzle_impossible` already settles every target outside the bound. First target inside it: k = 4, T = 10, target 6 cells past the box edge. `reach_bound` allows it (r = 1 + 5 = 6), but the browser brute force found 0 seeds. Prove it by `decide` over the light-cone-trimmed seeds if kernel time allows, else SAT/LRAT (D-005). | that instance proved in Lean |
-| B2' | k = 5: the short-edge argument fails (a 5-cell column advances twice). Find the true k = 5 reach from B1's exhaustive data, then try a two-region argument (edge of 5 split by parity) or a 3-generation local check | theorem matching B1's k = 5 table, or a recorded reason it needs SAT |
+| B2' | k = 5 upper bound: reach ≤ ⌊t/2⌋ + 1 (exact for t ≤ 48 by B1). Lead: after one generation, column X+1 can only hold the middle 3 of the 5 edge cells (a birth needs 3 live neighbours in column X), so from t = 1 on the edge acts as if it were short. Needs a region with cut corners and a matching local check. | theorem `small_box_reach_5` |
+| B2'' | k = 2 never leaves its box (every 2×2 seed dies or becomes a block): 16 cases by `decide`, then `block_still` | theorem |
 | B3 | Level generator: choose (c, T) with few winning seeds; rate difficulty by solution count | 20 levels with 1–10 solutions each |
 | B4 | Obstacles (fixed live cells), which is where NP-hardness should appear; attempt a reduction sketch. Confirmed as the eventual game (D-010); B1–B3 take an obstacle set that is empty for now | written argument, marked inference until proved |
 
@@ -192,7 +195,7 @@ Plain-words meaning of every headline result. Status: **proved** = in the librar
 | `puzzle_impossible` | A puzzle target farther than that is unreachable from every seed. | proved |
 | `dead_of_local` | The local-to-global engine: if a cell's 2-neighbourhood can only hold patterns from a finite family, and none of them lights the centre, the cell is dead two generations later. | proved |
 | `xfront_two_steps` | An orthogonal front whose edge has ≤ 4 cells advances at most one column per two generations. | proved |
-| `small_box_reach` | From a box up to 4×4, nothing is alive farther than ⌈T/2⌉ from the box at generation T. Equals the brute-force maximum for T ≤ 16 (attainment is empirical). | proved |
+| `small_box_reach` | From a box up to 4×4, nothing is alive farther than ⌈T/2⌉ from the box at generation T. For k = 4 the bound is attained for all T ≤ 32 but not at odd T from 33 to 47 (empirical, D-017). | proved |
 | `gap_k4_T10` | The B2 instance: 4×4 box, T = 10, a target 6 past the edge is unreachable. | proved |
 
 ## 7. What revision 1 changed
@@ -222,6 +225,10 @@ Plain-words meaning of every headline result. Status: **proved** = in the librar
   argument gives the exact answer for every k ≤ 4 and every T, with a 32-case kernel check
   (D-015). The local-to-global engine is now one lemma (`dead_of_local`), so later speed
   limits only need to supply a window family.
+
+- **Revision 7.** B1's data corrected an expectation. The k ≤ 4 bound is tight early but
+  not forever, and k = 5 has a clean conjectured law ⌊t/2⌋ + 1. B2 now targets that law and the
+  trivial k = 2 case. Attainment for all t is demoted to a stretch goal (D-017).
 
 ## 8. Open questions for the owner
 
