@@ -1,0 +1,8 @@
+name = "life"
+defaultTargets = ["Life"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Life"
