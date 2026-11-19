@@ -18,3 +18,6 @@ open Life
 #print axioms xfront_two_steps
 #print axioms small_box_reach
 #print axioms gap_k4_T10
+#print axioms cut_two
+#print axioms box5_reach
+#print axioms box2_stays

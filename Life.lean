@@ -6,3 +6,4 @@ import Life.Front
 import Life.Symmetry
 import Life.Reach
 import Life.SmallBox
+import Life.Box5

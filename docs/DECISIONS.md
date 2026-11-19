@@ -289,3 +289,26 @@ would be a constructive witness per T, presumably a ship launched from the box.
 - k = 5's reach ⌊t/2⌋ + 1 holds through t = 48, with seed 80287 sustaining it to t = 200. The
   upper bound now to prove is ⌊t/2⌋ + 1 (B2'), and a lower bound for all t via that seed's
   spaceship is a separate, harder goal (needs non-interaction of ship and debris).
+
+---
+
+## D-018 · k = 5 via cut-corner regions
+**Date:** 2026-11-19 · **Status:** accepted
+
+The 5-cell edge of a 5×5 box defeats `xfront_two_steps`. The fix is a refined invariant:
+a *cut region* is a region whose edge column has both end cells dead.
+
+- **Created in one generation** from any region (`cut_one`). An end cell of the new edge
+  column touches only two cells of the old region, and a birth needs three.
+- **Preserved every two generations** when the edge length is ≤ 5 (`cut_two`). Its edge
+  has ≤ 3 possibly-live cells, so the 4-cell column check applies, and two 6-cell windows
+  (64 cases each) show the new end cells stay dead.
+- **Result.** The edge sprints one column at t = 1, then moves at c/2: reach ≤ ⌊T/2⌋ + 1
+  for k ≤ 5 (`box5_reach`), exactly the exhaustive maximum for k = 5 at all T ∈ [1, 48].
+- **Process.** All four local claims were checked by a 10-line Python brute force before
+  writing Lean (D-006 pattern). This is now standard practice: brute-force the local
+  claim first, then prove.
+- `dead_of_local` was generalised to any number of generations (`dead_of_local_t`); the
+  2-generation version stays for existing proofs.
+
+**Note.** For k ≤ 4 `box5_reach` is weaker than `small_box_reach` at even T. Both are kept.
