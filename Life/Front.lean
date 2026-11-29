@@ -3,6 +3,10 @@ import Life.Patterns
 /-!
 # The diagonal front lemma
 
+*Attribution.* The two-generation lemma is Conway's 1970 argument for the c/4 diagonal
+speed limit (see Johnston 2009, "Spaceship speed limits in Life-like cellular automata").
+What is new here is the machine-checked proof, not the mathematics. See D-019.
+
 Let `Σ(b)` be the largest anti-diagonal index `x + y` of a live cell. For Conway's
 Life,
 

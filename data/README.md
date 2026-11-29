@@ -29,11 +29,13 @@ Seed encoding: bit `i*k + j` is the cell (x = j, y = i), with y growing downward
 | 2 | 0 for all t (nothing leaves the box) | ⌈t/2⌉ |
 | 3 | ⌈t/2⌉ up to t = 16; below it afterwards, ⌊t/2⌋ − 2 at t = 48; not monotone (8 at t = 17, 7 at t = 18) | ⌈t/2⌉ (`small_box_reach`) |
 | 4 | ⌈t/2⌉ for all t ≤ 32 and all even t ≤ 48; ⌊t/2⌋ at odd t from 33 to 47 | ⌈t/2⌉ (`small_box_reach`) |
-| 5 | ⌊t/2⌋ + 1 for every 1 ≤ t ≤ 48 | ⌈t/2⌉ + 2 (`reach_bound`) |
+| 5 | ⌊t/2⌋ + 1 for every 1 ≤ t ≤ 48 | ⌊t/2⌋ + 1 (`box5_reach`), so the bound is exact here |
 
 Selected witnesses:
 - **k = 5, seed 80287** (`#####/..##./.###./.#...`) keeps reach exactly ⌊t/2⌋ + 1 out to
-  t = 200 (checked with a separate Python simulator): it launches a c/2 spaceship.
+  t = 300 (checked with a separate Python simulator). From generation 4 it is a single
+  middle-weight spaceship (MWSS) with no debris. A plain LWSS placed anywhere in the box only
+  reaches ⌈t/2⌉, so the MWSS predecessor is what makes `box5_reach` tight.
 - **k = 4, seed 407** (`###./#..#/#...`) attains the maximum for t = 9–16, then stalls.
   Seed 7147 attains it for t = 32–48, then collapses to reach 15 by t = 100. Whether any
   4×4 seed keeps ⌊t/2⌋ forever is open.

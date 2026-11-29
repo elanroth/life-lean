@@ -312,3 +312,27 @@ a *cut region* is a region whose edge column has both end cells dead.
   2-generation version stays for existing proofs.
 
 **Note.** For k ≤ 4 `box5_reach` is weaker than `small_box_reach` at even T. Both are kept.
+
+---
+
+## D-019 · Attribution after the prior-art check
+**Date:** 2026-11-29 · **Status:** accepted
+
+`docs/PRIOR_ART.md` (copied from `~/reports/Game of Life prior art check.md`) classifies
+every result. The consequences for how the project describes itself:
+
+- **The diagonal front lemma is Conway's (1970).** `front_two_steps`, `front_one_step`,
+  `front_ceil` and `front_ceil_dir` are described as the first machine-checked proof of
+  Conway's c/4 lemma, never as a new lemma. The earlier report's "new two-step diagonal
+  front lemma" is withdrawn. `Life/Front.lean` now says so in its header.
+- **`reach_bound` is a corollary** of Conway's wedge argument, with the constant made explicit.
+- **Claims safe to call new** (not found in any readable source; LifeWiki, the ConwayLife
+  forums, the Johnston–Greene book and *Winning Ways* could not be checked):
+  - `xfront_two_steps`, the short-edge orthogonal front
+  - the cut-corner regions
+  - `small_box_reach` and `box5_reach`
+  - the exhaustive reach dataset and per-cell counts
+- **Before saying "new" in public,** do the browser checks listed at the end of `PRIOR_ART.md`,
+  starting with the ConwayLife forum thread "Two Forbidden Directions".
+- **Risk to the plan.** Myreen and Carneiro name "Life simulates Turing machines" as future
+  work, so M10 is the milestone most likely to be done elsewhere first.
